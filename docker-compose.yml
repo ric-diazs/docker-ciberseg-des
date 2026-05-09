@@ -1,0 +1,46 @@
+name: ciberseg-des-duoc
+services:
+    kali:
+        build:
+            dockerfile: Dockerfile_kali
+            context: .
+        hostname: kali
+        container_name: kali_duoc_cont
+        tty: true
+        stdin_open: true
+        networks:
+            - red_curso
+
+    metasploitable:
+        build:
+            dockerfile: Dockerfile_meta
+            context: .
+        hostname: meta
+        container_name: meta_duoc_cont
+        tty: true
+        stdin_open: true
+        ports:
+            - "8080:80"
+        networks:
+            - red_curso
+
+    nessus:
+        build:
+            dockerfile: Dockerfile_nessus
+            context: .
+        image: tenable/nessus:latest-ubuntu
+        hostname: nessus
+        container_name: nessus_duoc_cont
+        restart: unless-stopped
+        ports:
+            - "8834:8834"
+        volumes:
+            - nessus_data:/opt/nessus/var/nessus
+        networks:
+            - red_curso
+
+volumes:
+    nessus_data:
+
+networks:
+    red_curso:

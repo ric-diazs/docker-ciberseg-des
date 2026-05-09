@@ -1,0 +1,7 @@
+FROM tleemcjr/metasploitable2
+
+# Abre todos los puertos vulnerables de Metasplotaible2
+RUN /bin/services.sh
+
+# Actualizaciones
+RUN apt-get update -y

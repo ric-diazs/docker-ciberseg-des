@@ -1,0 +1,39 @@
+FROM kalilinux/kali-rolling
+
+WORKDIR /root
+
+# Actualizacion y limpieza de paquetes
+RUN apt update && apt -y upgrade && apt -y dist-upgrade
+
+# Instalacion de herramientas principales
+RUN apt -y install wget \
+                   curl \
+                   htop \
+                   iftop \
+                   iproute2 \
+                   iputils-ping \
+                   net-tools \
+                   netcat-traditional \
+                   john \
+                   wordlists \
+                   nmap \
+                   man-db \
+                   whois \
+                   xclip \
+                   wl-clipboard \
+                   vim \
+                   vim-gtk3 \
+                   systemd \
+                   sudo
+
+# Configuracion vimrc
+RUN echo "syntax enable" >> /root/.vimrc  && \
+    echo "set number" >> /root/.vimrc && \
+    echo "set relativenumber" >> /root/.vimrc && \
+    echo "set fileencoding=utf-8" >> /root/.vimrc && \
+    echo "set encoding=utf-8" >> /root/.vimrc && \
+    echo "set belloff=error" >> /root/.vimrc && \
+    echo "set clipboard^=unnamed,unnamedplus" >> /root/.vimrc
+
+# Nueva limpieza de paquetes
+RUN apt -y autoremove && apt clean

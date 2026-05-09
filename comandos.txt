@@ -1,0 +1,22 @@
+# Construye imagen e inicia contenedor en modo 'detach'
+sudo docker compose up  -d
+
+# Inicia contenedor de Kali ('kali' es el nombre del servicio)
+sudo docker compose start kali
+
+# Ingresa a terminal bash de Kali
+sudo docker compose exec kali bash
+
+# Elimina una imagen creada con Compose con sus contenedores, imagenes, redes y volumenes
+sudo docker compose down --rmi local -v --remove-orphans
+
+# Elimina cache del build de un proyecto. En este caso, '<nombre-proyecto>' esta definido en
+# atributo 'name' de 'docker-compose.yml'. Si no se define, por defecto sera el nombre de la 
+# carpeta donde esta el archivo 'docker-compose.yml'.
+docker builder prune --filter "label=com.docker.compose.project=<nombre-proyecto>" --all --force
+
+# Para revisar dangling cache de forma detallada (se aprovecha de guardar en un archivo para mayor facilidad)
+sudo docker buildx du --verbose > cache-info.txt
+
+# Eliminar dangling cache por ID (se debe hacer manualmente, id por id)
+sudo docker buildx prune --filter id=<ID-CODIGO> --all --force
